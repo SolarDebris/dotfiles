@@ -50,6 +50,12 @@ require("lazy").setup({
         }
     },
 
+	{
+    	"ThePrimeagen/harpoon",
+    	branch = "harpoon2",
+    	dependencies = { "nvim-lua/plenary.nvim" }
+	},
+
     {
         "NeogitOrg/neogit",
         dependencies = {
@@ -62,7 +68,27 @@ require("lazy").setup({
         },
         config = true
     },
+	
+	{
+    	"williamboman/mason.nvim",
+    	"mfussenegger/nvim-dap",
+    	"jay-babu/mason-nvim-dap.nvim",
+	},	
+	
+	{ 
+		"rcarriga/nvim-dap-ui", 
+		dependencies = {
+			"mfussenegger/nvim-dap", 
+			"nvim-neotest/nvim-nio"
+		} 
+	},
 
+	{
+		'jedrzejboczar/nvim-dap-cortex-debug',
+		dependencies = {
+			"mfussenegger/nvim-dap"
+		}
+	},
 
     {
         'nvimdev/dashboard-nvim',
