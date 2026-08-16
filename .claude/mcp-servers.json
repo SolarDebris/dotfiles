@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "openocd": {
+      "type": "stdio",
+      "command": "/home/solardebris/build/mcp-servers/openocd-mcp/.venv/bin/openocd-mcp",
+      "args": [],
+      "env": {}
+    },
+    "jlink": {
+      "type": "stdio",
+      "command": "/home/solardebris/build/mcp-servers/jlink-mcp-venv/bin/python",
+      "args": [
+        "-m",
+        "jlink_mcp"
+      ],
+      "env": {}
+    },
+    "logic2": {
+      "type": "http",
+      "url": "http://127.0.0.1:10530"
+    }
+  }
+}
