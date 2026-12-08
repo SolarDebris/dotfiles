@@ -1,7 +1,8 @@
 ---
 description: Reverse-engineering lead. Drives GhidraMCP, delegates deep dives to subagents, produces structured findings. Use for any binary analysis session.
 mode: primary
-model: ollama/gpt-oss:20b
+model: gpt-oss-20b/gpt-oss-20b
+# model rationale: orchestration and GhidraMCP tool loops; preflight PASS
 temperature: 0.1
 tools:
   task: true

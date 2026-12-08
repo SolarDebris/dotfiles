@@ -1,0 +1,36 @@
+# Use Codex's model defaults. The llama profiles select the local catalog and provider.
+
+[tui]
+pet = "codex"
+
+[model_providers.llamacpp]
+name = "Local llama.cpp"
+base_url = "http://127.0.0.1:8090/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+stream_idle_timeout_ms = 300000
+
+[mcp_servers.ghidra]
+command = "uv"
+args = ["run", "--directory", "/home/solardebris/build/ghidra-mcp/", "bridge-mcp-ghidra"]
+enabled = true
+
+[mcp_servers.kb]
+command = "/home/solardebris/build/mcp-servers/kb-mcp/.venv/bin/kb-mcp"
+env = { KB_EMBED_MODEL = "bge-m3", KB_DB_PATH = "/home/solardebris/.local/share/kb-mcp/kb.sqlite" }
+tool_timeout_sec = 600
+enabled = true
+
+[mcp_servers.openocd]
+command = "/home/solardebris/build/mcp-servers/openocd-mcp/.venv/bin/openocd-mcp"
+enabled = true
+
+[mcp_servers.jlink]
+command = "/home/solardebris/build/mcp-servers/jlink-mcp-venv/bin/python"
+args = ["-m", "jlink_mcp"]
+enabled = true
+
+[mcp_servers.logic2]
+url = "http://127.0.0.1:10530"
+enabled = true

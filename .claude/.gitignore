@@ -1,6 +1,0 @@
-# Never commit Claude Code secrets/state
-.credentials.json
-.claude.json
-history.jsonl
-sessions/
-projects/

@@ -1,0 +1,17 @@
+model_catalog_json = "/home/solardebris/.codex/llama-models.json"
+# Uses the existing llama.cpp auto-loading router.
+model = "inkling-2-mini"
+model_provider = "llamacpp"
+model_context_window = 131072
+model_auto_compact_token_limit = 98304
+model_reasoning_summary = "none"
+web_search = "disabled"
+model_reasoning_effort = "medium"
+
+[model_providers.llamacpp]
+name = "Local llama.cpp"
+base_url = "http://127.0.0.1:8090/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+stream_idle_timeout_ms = 300000

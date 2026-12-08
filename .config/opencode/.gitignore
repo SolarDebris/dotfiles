@@ -1,0 +1,8 @@
+*
+!.gitignore
+!opencode.jsonc
+!tui.json
+!package.json
+!agent/
+agent/*
+!agent/*.md

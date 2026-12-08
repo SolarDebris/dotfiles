@@ -1,0 +1,17 @@
+# Credentials, local overrides, backups, and agent runtime data
+/.claude/
+/.codex/
+/.pi/
+/.gdb_history
+.env
+.env.*
+!.env.example
+**/auth.json
+**/.credentials.json
+**/.claude.json
+**/settings.local.json
+**/*.bak
+**/*.bak-*
+**/*.bak[0-9]*
+**/*.before-*
+**/node_modules/

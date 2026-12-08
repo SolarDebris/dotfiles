@@ -1,7 +1,8 @@
 ---
 description: Independent review of a contested finding using a different model architecture. Invoke when a conclusion is uncertain, when the lead stalls, or when you want an unbiased cross-check.
 mode: subagent
-model: ollama/qwen3-coder:30b
+model: qwen3.8/qwen3.8-27b
+# model rationale: different family from the agent model; old qwen3-coder cannot complete a tool loop
 temperature: 0.0
 tools:
   task: false

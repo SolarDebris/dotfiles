@@ -1,7 +1,8 @@
 ---
 description: Analyzes a single function in depth via Ghidra decompilation. Read-only — never modifies the program. Invoke for focused per-function deep dives.
 mode: subagent
-model: ollama/gpt-oss:20b
+model: qwen3.8/qwen3.8-27b
+# model rationale: deep single-function analysis: the FLAG q3 task gpt-oss-20b failed twice
 temperature: 0.0
 tools:
   task: false

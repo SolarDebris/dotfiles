@@ -1,0 +1,9 @@
+*
+!.gitignore
+!agent/
+agent/*
+!agent/settings.json
+!agent/models.json
+!agent/extensions/
+agent/extensions/*
+!agent/extensions/tokens-per-second.js

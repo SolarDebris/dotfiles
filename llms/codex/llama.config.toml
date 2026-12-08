@@ -1,0 +1,17 @@
+model_catalog_json = "/home/solardebris/.codex/llama-models.json"
+# Uses the existing llama.cpp auto-loading router.
+model = "qwen3.8-27b"
+model_provider = "llamacpp"
+model_context_window = 65536
+model_auto_compact_token_limit = 48000
+model_reasoning_summary = "none"
+web_search = "disabled"
+model_reasoning_effort = "none"
+
+[model_providers.llamacpp]
+name = "Local llama.cpp"
+base_url = "http://127.0.0.1:8090/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+stream_idle_timeout_ms = 300000

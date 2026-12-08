@@ -1,7 +1,8 @@
 ---
 description: Conversational Q&A, explanation, and open-ended reasoning. No tools, no MCP. Use for questions that don't need to touch files or binaries.
 mode: primary
-model: ollama/gemma4:26b
+model: qwen3.8/qwen3.8-27b
+# model rationale: open-ended reasoning with no tools; old model gemma4 was deleted
 temperature: 0.4
 tools:
   "*": false

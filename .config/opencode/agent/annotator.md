@@ -1,7 +1,8 @@
 ---
 description: Applies renames, comments, and type annotations back into the Ghidra program. The only agent permitted to write to the database. Invoke after analysis is complete.
 mode: subagent
-model: ollama/gpt-oss:20b
+model: gpt-oss-20b/gpt-oss-20b
+# model rationale: mechanical tool application; throughput over depth
 temperature: 0.0
 tools:
   task: false

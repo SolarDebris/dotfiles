@@ -4,6 +4,18 @@
   ],
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
+    "kb": {
+      "type": "local",
+      "command": [
+        "/home/solardebris/build/mcp-servers/kb-mcp/.venv/bin/kb-mcp"
+      ],
+      "environment": {
+        "KB_EMBED_MODEL": "bge-m3",
+        "KB_DB_PATH": "/home/solardebris/.local/share/kb-mcp/kb.sqlite"
+      },
+      "timeout": 600000,
+      "enabled": true
+    },
     "openocd": {
       "type": "local",
       "command": [
@@ -27,77 +39,142 @@
     }
   },
   "provider": {
-    "ollama": {
+    "gpt-oss-120b": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
+      "name": "GPT-OSS 120B",
       "options": {
-        "baseURL": "http://localhost:11434/v1"
+        "baseURL": "http://localhost:8090/v1"
       },
       "models": {
-        "erukude/vulnerability-researcher:35b": {
-          "name": "Vulnerability Researcher 35B",
+        "gpt-oss-120b": {
+          "name": "GPT-OSS 120B",
           "tool_call": true,
           "reasoning": true,
           "limit": {
-            "context": 262144,
-            "output": 8192
+            "context": 65536,
+            "output": 16384
           }
-        },
-        "qwen3.8:27b": {
-          "name": "Qwen3.8 27B",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 262144,
-            "output": 8192
-          }
-        },
-        "muse-glimmer:latest": {
-          "name": "Muse Glimmer 30B",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 131072,
-            "output": 8192
-          }
-        },
-        "gemma4:26b": {
-          "name": "Gemma4 26B",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 262144,
-            "output": 8192
-          }
-        },
-        "gpt-oss:20b": {
+        }
+      }
+    },
+    "gpt-oss-20b": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "GPT-OSS 20B",
+      "options": {
+        "baseURL": "http://localhost:8090/v1"
+      },
+      "models": {
+        "gpt-oss-20b": {
           "name": "GPT-OSS 20B",
           "tool_call": true,
           "reasoning": true,
           "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "qwen3-coder": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3-Coder 30B",
+      "options": {
+        "baseURL": "http://localhost:8090/v1"
+      },
+      "models": {
+        "qwen3-coder-30b": {
+          "name": "Qwen3-Coder 30B",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "qwen3.8": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3.8 27B",
+      "options": {
+        "baseURL": "http://localhost:8090/v1"
+      },
+      "models": {
+        "qwen3.8-27b": {
+          "name": "Qwen3.8 27B",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "qwen3.8-flash-next": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3.8-Flash-Next",
+      "options": {
+        "baseURL": "http://localhost:8090/v1"
+      },
+      "models": {
+        "qwen3.8-flash-next": {
+          "name": "Qwen3.8-Flash-Next",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "ornith": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ornith 1.5 35B",
+      "options": {
+        "baseURL": "http://localhost:8090/v1"
+      },
+      "models": {
+        "ornith-1.5-35b": {
+          "name": "Ornith 1.5 35B",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    },
+    "inkling-2-mini": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Inkling 2 Mini",
+      "options": {
+        "baseURL": "http://127.0.0.1:8090/v1"
+      },
+      "models": {
+        "inkling-2-mini": {
+          "name": "Inkling 2 Mini (IQ4_NL)",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
             "context": 131072,
-            "output": 8192
-          }
-        },
-        "qwen2.5-coder:14b": {
-          "name": "Qwen2.5 Coder 14B",
-          "tool_call": true,
-          "reasoning": false,
-          "limit": {
-            "context": 32768,
-            "output": 8192
-          }
-        },
-        "qwen3-coder:30b": {
-          "name": "Qwen3 Coder 30B",
-          "tool_call": true,
-          "reasoning": false,
-          "limit": {
-            "context": 262144,
             "output": 8192
           }
         }
       }
     }
-  }
+  },
+  "model": "gpt-oss-20b/gpt-oss-20b"
 }

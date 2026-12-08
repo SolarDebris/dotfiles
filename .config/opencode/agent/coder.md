@@ -1,7 +1,8 @@
 ---
 description: General software development — writing, refactoring, debugging code. Ghidra tools disabled to keep context free. Use for normal coding work.
 mode: primary
-model: ollama/gpt-oss:20b
+model: gpt-oss-20b/gpt-oss-20b
+# model rationale: best BigCodeBench (0.304) and 199 tok/s
 temperature: 0.2
 tools:
   read: true
